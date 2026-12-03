@@ -73,12 +73,29 @@ enum csb_err csb_array_view_substract_size(struct csb_array_view *self,
 	return csb_array_view_set_size(self, csb_array_view_get_size(self) - size);
 }
 
-enum csb_err csb_array_view_shift_left(struct csb_array_view *self,
+enum csb_err csb_array_view_shift_left_after(struct csb_array_view *self,
 									   cb_uint starting_at, cb_uint offset)
 {
 	__return_err_if(!csb_array_view_is_valid(self), CSB_ERR_INVALID_STRUCT);
 
 	for (cb_uint i = starting_at + offset; i < self->_size_data; i++)
+	{
+		memcpy(__array_index_access(self->_base._data,
+									self->_base._element_size, i - offset),
+			   __array_index_access(self->_base._data,
+									self->_base._element_size, i),
+			   self->_base._element_size);
+	}
+
+	return CSB_ERR_NONE;
+}
+
+enum csb_err csb_array_view_shift_left_before(struct csb_array_view *self,
+									   cb_uint ending_at, cb_uint offset)
+{
+	__return_err_if(!csb_array_view_is_valid(self), CSB_ERR_INVALID_STRUCT);
+
+	for (cb_uint i = 0 + offset; i < ending_at; i++)
 	{
 		memcpy(__array_index_access(self->_base._data,
 									self->_base._element_size, i - offset),
@@ -204,7 +221,7 @@ enum csb_err csb_array_view_del_at(struct csb_array_view *self, cb_uint index)
 	enum csb_err err;
 	if (index != csb_array_view_get_size(self))
 	{
-		err = csb_array_view_shift_left(self, index, 1);
+		err = csb_array_view_shift_left_after(self, index, 1);
 		__return_err_if(err != CSB_ERR_NONE, err);
 	}
 	err = csb_array_view_substract_size(self, 1);

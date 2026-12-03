@@ -59,26 +59,26 @@ enum csb_err csb_array_view_add_size(struct csb_array_view *self, cb_uint size);
  * Produces an out-of-memory error if the requested size is bigger than the
  * memory.
  */
-enum csb_err csb_array_view_substract_size(struct csb_array_view *self, cb_uint size);
+enum csb_err csb_array_view_substract_size(struct csb_array_view *self,
+										   cb_uint size);
 
 /**
  * All the data is shifted to the left starting at index starting_at included.
  * All elements within offset of starting_at are destroyed.
  * The elements within offset of the end are left as-is.
- * Only use this function if you intend to write into the freed space.
- */
-enum csb_err csb_array_view_shift_left(struct csb_array_view *self,
-									   cb_uint starting_at, cb_uint offset);
-
-/**
- * All the data is shifted to the left before the index starting_at included.
- * All elements within offset of the start are destroyed.
- * The elements within offset of the end are left as-is.
- * Only use this function if you intend to write into the freed space.
  */
 enum csb_err csb_array_view_shift_left_after(struct csb_array_view *self,
-									   cb_uint starting_at, cb_uint offset);
+											 cb_uint starting_at,
+											 cb_uint offset);
 
+/**
+ * All the data is shifted to the left before the index ending_at excluded.
+ * All elements within offset of the start are destroyed.
+ * The elements within offset of ending_at are left as-is.
+ */
+enum csb_err csb_array_view_shift_left_before(struct csb_array_view *self,
+											  cb_uint ending_at,
+											  cb_uint offset);
 
 /**
  * All the data is shifted to the right starting at index starting_at included.

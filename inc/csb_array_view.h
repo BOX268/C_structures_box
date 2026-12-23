@@ -7,6 +7,8 @@
 struct csb_array_view
 {
 	struct csb_array_view_base _base;
+	// the currently used size of the available memory
+	// do not mistake this with memory size
 	cb_uint _size_data;
 };
 

@@ -11,7 +11,7 @@ set(CSB_COMPILER_FLAGS "-Wall -Wextra -Wno-unused-parameter -u _printf_float")
 if (DEBUG)
 	message("\n###############################\n### debugging configuration ###\n###############################\n")
 	# not to be mistaken with CSB_COMPILER_FLAGS
-	set(CSB_COMPILER_FLAGS_VARIABLE "-g")
+	set(CSB_COMPILER_FLAGS_VARIABLE "-g -DDEBUG")
 else()
 	message("\n###############################\n### release   configuration ###\n###############################\n")
 	# not to be mistaken with CSB_COMPILER_FLAGS
